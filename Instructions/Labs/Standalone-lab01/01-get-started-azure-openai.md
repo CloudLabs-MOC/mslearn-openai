@@ -35,7 +35,7 @@ In this task, you'll create a Microsoft Foundry resource in the Azure portal and
     
     - Name: **OpenAI-Lab01-<inject key="DeploymentID" enableCopy="false"></inject> (3)**
 
-    - Region: **<inject key="Region" enableCopy="false"></inject>**
+    - Region: **<inject key="Region" enableCopy="false"></inject> (4)**
   
       ![](./media/L1T1S3a-1208.png)
 
