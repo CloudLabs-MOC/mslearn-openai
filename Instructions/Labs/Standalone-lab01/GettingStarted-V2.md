@@ -1,28 +1,28 @@
-# Lunch and Learn: Get started with Azure OpenAI Service
+# Get started with Azure OpenAI in Microsoft Foundry
 
 ### Overall Estimated Duration: 60 Minutes
 
 ## Overview
 
-This lab introduces you to Azure OpenAI Service, a powerful platform that integrates OpenAI's generative AI models with the Azure cloud environment. Designed to introduce you to its core concepts and capabilities, this lab will guide you through provisioning a resource, deploying models, and interacting with various features. Learn to set up and configure an Azure OpenAI resource, deploy models, experiment with the Chat playgrounds, and acquire foundational skills in utilizing Azure's infrastructure for developing and refining AI-powered applications.
+This lab introduces you to Azure OpenAI in Microsoft Foundry, which brings OpenAI's generative AI models to the Azure cloud. You will provision a Microsoft Foundry resource, deploy a model, and work with it in the model playground. Along the way you will learn how to set instructions, adjust model parameters, and use the model to generate code, building the foundational skills needed to develop AI-powered applications on Azure.
 
 ## Objective
 
-Understand how to deploy Azure OpenAI Service, enabling you to integrate and explore OpenAI's advanced models within the secure and scalable Azure platform. By the end of this lab, you will be able to:
+Understand how to deploy and use Azure OpenAI models in Microsoft Foundry, within the secure and scalable Azure platform. By the end of this lab, you will be able to:
 
-- **Get started with Azure OpenAI Service:** Gain experience in provisioning and configuring a Microsoft Foundry resource, deploying an AI model (e.g., gpt-5-mini), exploring model interactions in the Chat playgrounds, experimenting with prompts and parameters for fine-tuning, and leveraging the model's capabilities for code generation.
+- **Get started with Azure OpenAI in Microsoft Foundry:** Provision a Microsoft Foundry resource, deploy an AI model (gpt-5-mini), explore model interactions in the model playground, experiment with instructions and parameters such as reasoning effort and maximum completion tokens, and use the model's capabilities for code generation.
 
 ## Pre-Requisites
 
 Participants should have basic knowledge and understanding of the following :
 
 - **Azure Portal:** For managing and provisioning Azure resources.
-- **Microsoft Foundry:** For deploying models, configuring and experimenting with their capabilities, including features such as the Chat playgrounds.
+- **Microsoft Foundry:** For deploying models, configuring and experimenting with their capabilities, including features such as the model playground.
 
 ## Architecture
 
 This architecture allows users to leverage Azure's cloud infrastructure to deploy and interact with advanced AI models.
-The flow of the lab will be to use an existing Resource Group, then create and deploy an OpenAI model in Azure. Next, explore the model in the playground and generate code using AI. Through the Azure Portal, users manage their resources, while Microsoft Foundry provides the tools needed to deploy and test these models. Chat playgrounds within Microsoft Foundry enable hands-on experimentation and refinement, facilitating the development of robust AI-powered applications.
+The flow of the lab will be to use an existing Resource Group, then create a Microsoft Foundry resource and deploy an OpenAI model to it. Next, explore the model in the playground and generate code using AI. Through the Azure Portal, users manage their resources, while the Microsoft Foundry portal provides the tools needed to deploy and test these models. The model playground in Microsoft Foundry enables hands-on experimentation and refinement, facilitating the development of robust AI-powered applications.
 
 ## Architecture Diagram:
 
@@ -34,13 +34,13 @@ The flow of the lab will be to use an existing Resource Group, then create and d
 
 - **Resource Group:** This is a container in Azure that holds related resources for your project. It helps us organize and manage services like your OpenAI model in one place.
 
-- **Azure OpenAI Service:** The managed service that brings OpenAI’s generative models, such as gpt-5-mini, into the Azure ecosystem. It provides secure, scalable endpoints to use language models for tasks like chat, summarization, Q\&A, or code generation, while also supporting enterprise-grade features such as quotas, authentication, and monitoring.
+- **Azure OpenAI in Microsoft Foundry:** The managed service that brings OpenAI’s generative models, such as gpt-5-mini, into the Azure ecosystem. It provides secure, scalable endpoints to use language models for tasks like chat, summarization, Q\&A, or code generation, while also supporting enterprise-grade features such as quotas, authentication, and monitoring.
 
-- **Microsoft Foundry:** A unified workspace where you deploy, test, and interact with AI models. It provides tools like the Chat Playground for experimenting with conversational use cases, and configuration options for prompts, parameters, and system instructions. Foundry also integrates with observability and monitoring features, making it the primary interface for fine-tuning and experimenting with deployed models.
+- **Microsoft Foundry:** A unified workspace where you deploy, test, and interact with AI models. It provides tools like the model playground for experimenting with conversational use cases, and configuration options for instructions and parameters. Foundry also integrates with guardrails, observability and monitoring features, making it the primary interface for experimenting with deployed models.
 
 ## Getting Started with the Lab
 
-Welcome to your Get Started with Azure OpenAI Service Workshop! We've prepared a seamless environment for you to explore and learn about Azure services. Let's begin by making the most of this experience.
+Welcome to your Get Started with Azure OpenAI in Microsoft Foundry Workshop! We've prepared a seamless environment for you to explore and learn about Azure services. Let's begin by making the most of this experience.
  
 ## Accessing Your Lab Environment
  
