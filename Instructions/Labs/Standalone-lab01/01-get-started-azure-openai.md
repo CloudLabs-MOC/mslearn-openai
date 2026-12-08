@@ -1,51 +1,51 @@
-# Hands-On Lab: Get started with Azure OpenAI Service
+# Hands-On Lab: Get started with Azure OpenAI in Microsoft Foundry
 
 ### Estimated Duration: 60 Minutes
 
 ## Overview
 
-Azure OpenAI Service brings the generative AI models developed by OpenAI to the Azure platform, enabling you to develop powerful AI solutions that benefit from the security, scalability, and integration of services provided by the Azure cloud platform. In this exercise, you'll learn how to get started with Azure OpenAI by provisioning the service as an Azure resource and using Microsoft Foundry to deploy and explore OpenAI models.
+Azure OpenAI in Microsoft Foundry brings the generative AI models developed by OpenAI to the Azure platform, enabling you to develop powerful AI solutions that benefit from the security, scalability, and integration of services provided by the Azure cloud platform. In this exercise, you'll learn how to get started by provisioning a Microsoft Foundry resource in the Azure portal and using the Microsoft Foundry portal to deploy and explore an OpenAI model.
 
 ## Lab Objectives
 In this lab, you will complete the following tasks:
 
 - Task 1: Provision a Microsoft Foundry resource
 - Task 2: Deploy a model
-- Task 3: Use the Chat playground
+- Task 3: Use the model playground
 - Task 4: Explore prompts and parameters 
 - Task 5: Explore code generation
 
 ## Task 1: Provision a Microsoft Foundry resource
 
-In this task, you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
+In this task, you'll create a Microsoft Foundry resource in the Azure portal and configure settings such as the resource group, region, and default project. This resource gives you access to OpenAI's advanced language models and the Microsoft Foundry portal.
 
-1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** from the results.
+1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** under **Services**.
 
-   ![](./media/mf-1.png)
+   ![](./media/L1T1S1-1208.png)
 
-1. On the **Microsoft Foundry** overview pane, select **Create a resource**
+1. On the **Microsoft Foundry** overview page, select **Create a Foundry resource**.
 
-   ![](./media/mf-2.png)
+   ![](./media/L1T1S2-1208.png)
 
-1. Create a **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
+1. On the **Basics** tab of **Create a Foundry resource**, enter the following settings, leaving all other options at their defaults:
     
-    - Subscription: **Default Subscription (1)**
+    - Subscription: Select the **available subscription (1)**
     
     - Resource group: **openai-<inject key="DeploymentID" enableCopy="false"></inject> (2)**
     
     - Name: **OpenAI-Lab01-<inject key="DeploymentID" enableCopy="false"></inject> (3)**
 
-    - Region: **<inject key="Region" enableCopy="false"></inject> (4)**
-    
-    - Default project name: **proj-default (5)**
+    - Region: **<inject key="Region" enableCopy="false"></inject>**
   
-      ![](./media/mf-3.png)
+      ![](./media/L1T1S3a-1208.png)
 
-1. Under the **Review + create** tab, click on **Create**.
+1. Scroll down. Leave **Application insights (1)** at its default value, enter **proj-default** as the **Default project name (2)**, and then select **Review + create (3)**.
 
-1. Wait for deployment to complete. Click on **Go to resource** to navigate to the deployed foundry resource in the Azure portal.
+      ![](./media/L1T1S3b-1208.png)
 
-      ![](./media/mf-4.png)
+1. On the **Review + create** tab, once validation passes, select **Create**.
+
+1. Wait for the deployment to complete (this takes a few minutes, as a default project is also created), and then select **Go to resource**.
 
 > **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
 - Hit the Validate button for the corresponding task.
@@ -53,55 +53,55 @@ In this task, you'll create an Azure resource in the Azure portal, selecting the
 - If not, carefully read the error message and retry the step, following the instructions in the lab guide.
 - If you need any assistance, please contact us at cloudlabs-support@spektrasystems.com. We are available 24/7 to help you out.
 
-<validation step="339c9590-cc94-402b-8058-f9d8b53d6c10" />
+<validation step="917cb723-2d65-4411-90f9-0150a7636494" />
 
 ## Task 2: Deploy a model
 
-In this task, you'll deploy a specific AI model instance within your Microsoft Foundry resource to integrate advanced language capabilities into your applications.
+In this task, you'll deploy the gpt-5-mini model to your Microsoft Foundry resource so that you can use it in the playground and from your applications.
 
-1. In the Microsoft Foundry resource pane, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
+1. On the overview page of your Microsoft Foundry resource, select **Go to Foundry portal**. The Microsoft Foundry portal opens in a new browser tab.
 
-    ![](./media/mf-6.png)
+    ![](./media/L1T2S1-1208.png)
+
+    >**Note:** If you see a **Your project is set up. What would you like to do next?** pop-up, select **Skip**. If you see a **Operate has now evolved into Manage** message, select **Got it**.
+
+1. On the **proj-default** home page, under **Use a model**, select **View deployments**.
+
+    ![](./media/L1T2S2-1208.png)
    
-1. Click **View deployments** under Use a model.
+1. On the **Models** page, select **Deploy (1)** and then select **Deploy a base model (2)**.
 
-    ![](./media/SS-1.png)
+     ![](./media/L1T2S3-1208.png)
 
-1. On Deployments tab, click **Deploy (1)**, and choose **Deploy a base model (2)**.
+1. In the model catalog, search for **gpt-5-mini (1)** and select the **gpt-5-mini (2)** model card.
 
-     ![](./media/SS2.png)
-
-1. Search for **gpt-5-mini (1)** in the search bar, select **gpt-5-mini (2)**.
-
-   ![](./media/L1T2S3a-0707.png) 
+   ![](./media/L1T2S4-1208.png) 
    
-1. On **gpt-5-mini** details page, click on **Custom deploy**.
+1. On the **gpt-5-mini** details page, select **Deploy (1)** and then select **Custom settings (2)**.
 
-   ![](./media/L1T2S4-0707.png)
+   ![](./media/L1T2S5-1208.png)
 
-      >**Note:** If the **Custom Deploy** option is not visible, click **Deploy**, then select **Custom settings**.
-
-      ![](./media/mf-7.png)
-
-1. Within the **Deploy model gpt-5-mini** pop-up interface, enter the following details:
+1. In the **Deploy gpt-5-mini** pane, enter the following details:
 
       - Deployment name: **my-gpt-model (1)**
 
       - Deployment type: **Global Standard (2)**
 
-      - Tokens per Minute Rate Limit (thousands): **13K-16k (3)**
+      - Tokens per Minute Rate Limit: **15000 (3)**
 
       - Guardrails: **DefaultV2 (4)**
 
-      - Click on **Deploy (5)**
+      - Select **Deploy (5)**
 
-        ![](./media/L1T2S5-0707.png)
+        ![](./media/L1T2S6-1208.png)
         
-1. This will deploy a model that you will be playing around with as you proceed.
+1. When the deployment completes, the **my-gpt-model** page opens on the **Playground** tab. You will use this playground in the next tasks.
 
-    > **Note:** You can ignore any error related to the assignment of roles to view the quota limits.
+    ![](./media/L1T2S7-1208.png)
+
+    > **Note:** You can ignore the **You don't have permission to create agents in this project** banner. This lab uses the model playground, which doesn't require creating an agent.
    
-    > **Note:** Azure OpenAI includes multiple models, each optimized for a different balance of capabilities and performance. In this exercise, you'll use the **gpt-5-mini** model, which is a good model for summarizing and generating natural language and code. For more information about the available models in Azure OpenAI, see [Models](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/models) in the Azure OpenAI documentation.
+    > **Note:** Azure OpenAI includes multiple models, each optimized for a different balance of capabilities and performance. In this exercise, you'll use the **gpt-5-mini** model, a lightweight reasoning model that is well suited to summarizing and generating natural language and code. For more information about the available models, see [Azure OpenAI in Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models).
 
 > **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
 - Hit the Validate button for the corresponding task.
@@ -109,92 +109,80 @@ In this task, you'll deploy a specific AI model instance within your Microsoft F
 - If not, carefully read the error message and retry the step, following the instructions in the lab guide.
 - If you need any assistance, please contact us at cloudlabs-support@spektrasystems.com. We are available 24/7 to help you out.
 
-<validation step="649c3373-b783-4be5-916f-7e6560d1d5ef" />
+<validation step="0afa9e73-8b9e-4edf-b61b-fa953a5d5b23" />
    
-## Task 3: Use the Chat playground
+## Task 3: Use the model playground
 
-In this task, you'll use the Chat playground to interact and test the AI model's conversational abilities through a simulated chat interface.
+In this task, you'll use the model playground to interact with the model and test its conversational abilities.
 
-1. Once the model is deployed, select **Save as agent**.
+1. In the **Playground**, verify that **my-gpt-model (1)** is selected as the **Model**. In the **Instructions (2)** box, replace the existing text with the following statement:
 
-      ![](./media/new-b.png) 
+      ```
+      You are an AI teacher that helps people learn about artificial intelligence.
+      ```
 
-      >**Note:** If foundry user role is not assigned, click **Assign me**. Wait for 5 minutes and refresh the page. If **Save as agent** is locked, navigate to agent tab from left navigation and assign from there.
+      ![](./media/L1T3S1-1208.png)
 
-      ![](./media/mf-9.png)
+      > **Note:** Instructions are applied as soon as you type them; there is no **Save** button.
 
-1. On **Create an agent** pop-up, enter the Agent name as **my-gpt-agent (1)** and click **Create and open playground (2)**.
-
-      ![](./media/new-c.png)
-
-1. In the Playground section, verify that the **my-gpt-model** is selected as Model.
-
-      ![](./media/new-a.png)  
-
-1. In the Instructions box, replace the existing text with the following statement: **`You are an AI teacher that helps people learn about artificial intelligence.` (1)** and select **Save (2)**. 
-
-      ![](./media/L1T3S2-0707.png)
-   
-1. In the query box at the bottom right of the page, enter the text **`What is artificial intelligence?` (1)**. Use the **Send (2)** button to submit the message and view the response.
-
-      ![](./media/NO-7a.png)
+1. In the chat box at the bottom right of the page, enter the text **`What is artificial intelligence?`** and press **Enter** (or select the **Send** button) to view the response.
    
       > **Note:** You may receive a response that the API deployment is not yet ready. If so, wait for a few minutes and try again.
 
-1. Review the response and then submit the following message to continue the conversation: **`How is it related to machine learning?`**
+1. Review the response, and then submit the following message to continue the conversation: **`How is it related to machine learning?`**
 
-      ![](./media/L1T3S9-0707.png)
+      ![](./media/L1T3S2-1208.png)
 
-1. Review the response, note that context from the previous interaction is retained (so the model understands that "it" refers to artificial intelligence).
+1. Review the response, and note that context from the previous interaction is retained (so the model understands that "it" refers to artificial intelligence).
 
-      ![](./media/L1T3S10-0707.png)
+      ![](./media/L1T3S3-1208.png)
 
 
 ## Task 4: Explore prompts and parameters
 
-In this task, you'll explore prompts and parameters by experimenting with different inputs and settings to fine-tune the AI model's responses and behavior.
+In this task, you'll explore prompts and parameters by experimenting with different inputs and settings to shape the AI model's responses.
 
-1. In the **Playground** pane, select **Parameters (1)**, and set the following parameter values and click **Save (4)**:
+1. In the **Playground** pane, select the **Parameters (1)** icon next to the model name, and set the following parameter values:
       
-      - Reasoning Effort: **low (2)**
+      - Max Completion Tokens: **500 (2)**
 
-      - Max output Tokens: **500 (3)**
+      - Reasoning Effort: **low (3)**
 
-          ![](./media/img-01-10-01.png)
-      
-2. Submit the following message as a query in a chat session
+          ![](./media/L1T4S1-1208.png)
+
+      > **Note:** gpt-5-mini is a reasoning model, so it uses **Reasoning Effort** and **Max Completion Tokens** instead of the Temperature and Max response settings used by older models. Parameter changes apply immediately.
+
+1. Select the **New chat** icon at the top right of the chat pane, and then submit the following message:
 
       ```
       Write three multiple choice questions based on the following text.
 
-      Most computer vision solutions are based on machine learning models that can be applied to visual input from cameras, videos, or images.*
+      Most computer vision solutions are based on machine learning models that can be applied to visual input from cameras, videos, or images.
 
-      - Image classification involves training a machine learning model to classify images based on their contents. For example, in a traffic monitoring solution, you might use an image classification model to classify images based on the type of vehicle they contain, such as taxis, buses, cyclists, and so on.*
+      - Image classification involves training a machine learning model to classify images based on their contents. For example, in a traffic monitoring solution, you might use an image classification model to classify images based on the type of vehicle they contain, such as taxis, buses, cyclists, and so on.
 
-      - Object detection machine learning models are trained to classify individual objects within an image and identify their location with a bounding box. For example, a traffic monitoring solution might use object detection to identify the location of different classes of vehicles.*
+      - Object detection machine learning models are trained to classify individual objects within an image and identify their location with a bounding box. For example, a traffic monitoring solution might use object detection to identify the location of different classes of vehicles.
 
       - Semantic segmentation is an advanced machine learning technique in which individual pixels in the image are classified according to the object to which they belong. For example, a traffic monitoring solution might overlay traffic images with "mask" layers to highlight different vehicles using specific colors.
       ```
 
-3. Review the **results**, which should consist of multiple-choice questions that a teacher could use to test students on the computer vision topics in the prompt. The total response should be smaller than the maximum length you specified as a parameter.
+1. Review the **results**, which should consist of multiple-choice questions that a teacher could use to test students on the computer vision topics in the prompt. The total response should be smaller than the maximum completion tokens you specified as a parameter.
 
-      ![](./media/L1T4S3-0707.png)
+      ![](./media/L1T4S3-1208.png)
    
-4. Observe the following about the prompt and parameters you used:
+1. Observe the following about the prompt and parameters you used:
 
       - The prompt specifically states that the desired output should be three multiple-choice questions.
+      
+      - With **Reasoning Effort** set to **low**, the model spends fewer tokens reasoning and responds faster, which suits a simple task like this one.
 
 ## Task 5: Explore code generation
 
-In this task, you'll explore code generation by testing the AI model’s ability to generate and suggest code snippets based on various programming prompts and requirements.
+In this task, you'll explore code generation by testing the AI model's ability to generate code snippets based on a programming prompt.
 
-1. In the **Instructions** box, enter the system message: **`You are a Python developer.`** **(1)** then save the changes by clicking on **Save (2)**.
+1. In the **Instructions (1)** box, replace the existing text with the system message **`You are a Python developer.`**, and then select the **New chat (2)** icon to start a new session.
 
-      ![](./media/L1T5S1-0707.png)
-
-1. In the **Chat session** pane, click on the **new chat** icon to start a new session.
-
-      ![](./media/e1t6p2.png)
+      ![](./media/L1T5S1-1208.png)
 
 1. Submit the following user message:
 
@@ -204,18 +192,18 @@ In this task, you'll explore code generation by testing the AI model’s ability
 
 1. Review the response, which should include sample Python code that meets the requirement in the prompt.
 
-      ![](./media/L1T5S5-0707.png)
+      ![](./media/L1T5S3-1208.png)
 
 ## Summary
 
 In this lab, you have accomplished the following:
 - Provisioned a Microsoft Foundry resource.
-- Deployed an Azure OpenAI model within the Microsoft Foundry.
-- Used the chat playground to utilise the functionalities of prompts, parameters, and code generation.
+- Deployed the gpt-5-mini model in Microsoft Foundry.
+- Used the model playground to explore instructions, parameters, and code generation.
 
 ### Conclusion
-By completing this hands-on lab, you’ve gained practical experience with Azure OpenAI Service and Microsoft Foundry. You started by provisioning a Microsoft Foundry resource and deploying a model that supports both conversational and instruction-based scenarios. You then explored the Chat playground, experimenting with prompts and parameters to shape model responses. Finally, you tested the model’s ability to generate code, highlighting its potential for developer productivity.
+By completing this hands-on lab, you've gained practical experience with Azure OpenAI in Microsoft Foundry. You started by provisioning a Microsoft Foundry resource and deploying a gpt-5-mini model. You then explored the model playground, experimenting with instructions and reasoning parameters to shape model responses. Finally, you tested the model's ability to generate code, highlighting its potential for developer productivity.
 
-These exercises introduced not just the mechanics of deploying and interacting with models, but also how to configure them for different use cases, whether that’s conversational AI, educational Q\&A, or programming assistance. With this foundation, you’re now better equipped to integrate Azure OpenAI into real-world applications that demand scalability, flexibility, and secure access through the Azure ecosystem.
+These exercises introduced not just the mechanics of deploying and interacting with models, but also how to configure them for different use cases, whether that's conversational AI, educational Q\&A, or programming assistance. With this foundation, you're now better equipped to integrate Azure OpenAI models into real-world applications that demand scalability, flexibility, and secure access through the Azure ecosystem.
 
 ### You have successfully completed the Hands-on lab!
