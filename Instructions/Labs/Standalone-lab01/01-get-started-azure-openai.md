@@ -4,7 +4,7 @@
 
 ## Overview
 
-Azure OpenAI Service brings the generative AI models developed by OpenAI to the Azure platform, enabling you to develop powerful AI solutions that benefit from the security, scalability, and integration of services provided by the Azure cloud platform. In this exercise, you'll learn how to get started with Azure OpenAI by provisioning the service as an Azure resource and using Azure OpenAI Foundry to deploy and explore OpenAI models.
+Azure OpenAI Service brings the generative AI models developed by OpenAI to the Azure platform, enabling you to develop powerful AI solutions that benefit from the security, scalability, and integration of services provided by the Azure cloud platform. In this exercise, you'll learn how to get started with Azure OpenAI by provisioning the service as an Azure resource and using Microsoft Foundry to deploy and explore OpenAI models.
 
 ## Lab Objectives
 In this lab, you will complete the following tasks:
@@ -27,7 +27,7 @@ In this task, you'll create an Azure resource in the Azure portal, selecting the
 
    ![](./media/mf-2.png)
 
-1. Create an **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
+1. Create a **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
     
     - Subscription: **Default Subscription (1)**
     
@@ -57,7 +57,7 @@ In this task, you'll create an Azure resource in the Azure portal, selecting the
 
 ## Task 2: Deploy a model
 
-In this task, you'll deploy a specific AI model instance within your Azure OpenAI resource to integrate advanced language capabilities into your applications.
+In this task, you'll deploy a specific AI model instance within your Microsoft Foundry resource to integrate advanced language capabilities into your applications.
 
 1. In the Microsoft Foundry resource pane, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
 
@@ -127,7 +127,7 @@ In this task, you'll use the Chat playground to interact and test the AI model's
 
       ![](./media/new-c.png)
 
-1. In the Playgorund section, verify that the **my-gpt-model** is selected as Model.
+1. In the Playground section, verify that the **my-gpt-model** is selected as Model.
 
       ![](./media/new-a.png)  
 
@@ -209,12 +209,12 @@ In this task, you'll explore code generation by testing the AI model’s ability
 ## Summary
 
 In this lab, you have accomplished the following:
-- Provisioned an Azure OpenAI resource.
+- Provisioned a Microsoft Foundry resource.
 - Deployed an Azure OpenAI model within the Microsoft Foundry.
 - Used the chat playground to utilise the functionalities of prompts, parameters, and code generation.
 
 ### Conclusion
-By completing this hands-on lab, you’ve gained practical experience with Azure OpenAI Service and Microsoft Foundry. You started by provisioning an Azure OpenAI resource and deploying a model that supports both conversational and instruction-based scenarios. You then explored the Chat playground, experimenting with prompts, parameters, and few-shot examples to shape model responses. Finally, you tested the model’s ability to generate code, highlighting its potential for developer productivity.
+By completing this hands-on lab, you’ve gained practical experience with Azure OpenAI Service and Microsoft Foundry. You started by provisioning a Microsoft Foundry resource and deploying a model that supports both conversational and instruction-based scenarios. You then explored the Chat playground, experimenting with prompts and parameters to shape model responses. Finally, you tested the model’s ability to generate code, highlighting its potential for developer productivity.
 
 These exercises introduced not just the mechanics of deploying and interacting with models, but also how to configure them for different use cases, whether that’s conversational AI, educational Q\&A, or programming assistance. With this foundation, you’re now better equipped to integrate Azure OpenAI into real-world applications that demand scalability, flexibility, and secure access through the Azure ecosystem.
 
