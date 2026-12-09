@@ -1,4 +1,4 @@
-# Lab 01: Use Azure OpenAI SDKs in your App
+# Lab 02: Integrate Azure OpenAI into your app
 
 ### Estimated Duration: 90 Minutes
 
@@ -22,15 +22,15 @@ In this lab, you will complete the following tasks:
 
 In this task, you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
 
-1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** from the results.
+1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** under **Services**.
 
-   ![](../media/mf-1.png)
+   ![](../media/L2T1S1-1209.png)
 
-1. On the **Microsoft Foundry** overview pane, select **Create a resource**
+1. On the **Microsoft Foundry** overview page, select **Create a Foundry resource**.
 
-   ![](../media/mf-2.png)
+   ![](../media/L2T1S2-1209.png)
 
-1. Create a **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
+1. On the **Basics** tab, create a **Foundry** resource using the settings below, then click **Review + create (6)**, leaving all other options at their defaults.
     
     - Subscription: **Default Subscription (1)**
     
@@ -40,25 +40,27 @@ In this task, you'll create an Azure resource in the Azure portal, selecting the
 
     - Region: **<inject key="Region" enableCopy="false"></inject> (4)**
     
+    - Application insights: Leave it as **None**
+
     - Default project name: **proj-default (5)**
-  
-      ![](../media/mf-3.png)
+
+      ![](../media/L2T1S3-1209.png)
 
 1. Under the **Review + create** tab, click on **Create**.
 
-1. Wait for the deployment to complete. Click on **Go to resource** to navigate to the deployed foundry resource in the Azure portal.
+1. Wait for the deployment to complete. Click on **Go to resource** to navigate to the deployed Foundry resource in the Azure portal.
 
-      ![](../media/mf-4.png)
+      ![](../media/L2T1S4-1209.png)
 
 1. To capture the Keys and Endpoints values, on the **OpenAI-Lab02-<inject key="DeploymentID" enableCopy="false"></inject>** blade:
 
     - On the left navigation menu, expand **Resource Management** and select **Keys and Endpoint (1)**.
     
-    - Copy **Key 1 (2)** and ensure you paste it into a text editor such as Notepad for future reference.
+    - Copy **KEY 1 (2)** using the copy to clipboard icon and paste it into a text editor such as Notepad for future reference.
     
-    - Select **OpenAI (3)**, copy the **Endpoint (4)** API URL by clicking on copy to clipboard. Paste it in a text editor such as Notepad for later use.
-    
-        ![](../media/mf-5.png "Keys and Endpoints")
+    - Select the **OpenAI (3)** tab and copy the **Language APIs** endpoint **(4)** by clicking on copy to clipboard. Paste it in a text editor such as Notepad for later use.
+
+        ![](../media/L2T1S5-1209.png "Keys and Endpoints")
 
 <validation step="c10369e5-8ddd-4890-a11a-de5d148b7558" />
 
@@ -71,29 +73,25 @@ In this task, you'll create an Azure resource in the Azure portal, selecting the
 
 In this task, you'll deploy a specific AI model instance within your Microsoft Foundry resource to integrate advanced language capabilities into your applications.
 
-1. In the Foundry resource pane, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
+1. On the **Overview** page of the Foundry resource, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
 
-    ![](../media/mf-6.png)
+    ![](../media/L2T2S1-1209.png)
 
-1. Click **View deployments** under Use a model.
+1. On the Foundry portal home page, click **View deployments** under **Use a model**.
 
-    ![](../media/SS-1.png)
+    ![](../media/L2T2S2-1209.png)
 
-1. On the Deployments tab, click **Deploy (1)**, and choose **Deploy a base model (2)**.
+1. On the **Deployments** tab, click **Deploy (1)**, and choose **Deploy a base model (2)**.
 
-     ![](../media/SS2.png)
+     ![](../media/L2T2S3-1209.png)
 
-1. Search for **gpt-5-mini (1)** in the search bar, and then select **gpt-5-mini (2)**.
+1. In the model catalog, search for **gpt-5-mini (1)** in the search bar, and then select **gpt-5-mini (2)**.
 
-     ![](../media/L1T2S3a-0707.png) 
+     ![](../media/L2T2S4-1209.png)
 
-1. On the **gpt-5-mini** details page, click on **Custom Deploy**.
+1. On the **gpt-5-mini** details page, click **Deploy (1)**, and then select **Custom settings (2)**.
 
-   ![](../media/L1T2S4-0707.png)
-
-      >**Note:** If the **Custom Deploy** option is not visible, click **Deploy**, then select **Custom settings**.
-
-      >![](../media/mf-7.png)
+   ![](../media/L2T2S5-1209.png)
 
 1. Within the **Deploy gpt-5-mini** pop-up interface, enter the following details:
 
@@ -101,17 +99,21 @@ In this task, you'll deploy a specific AI model instance within your Microsoft F
 
     - **Deployment type**: **Global Standard (2)**
 
-    - **Tokens per Minute Rate Limit**: **15K (3)**
+    - **Tokens per Minute Rate Limit**: **15000 (3)**
 
     - **Guardrails**: **DefaultV2 (4)**
 
     - Click on **Deploy (5)**
 
-         ![](../media/new-b1.png)
+         ![](../media/L2T2S6-1209.png)
 
-1. This will deploy a model that you will use as you proceed as you proceed.
+1. Once the deployment is created, the **text-turbo** deployment opens in the playground. You will use this deployment as you proceed with the lab.
 
-    > **Note:** Azure OpenAI includes multiple models, each optimized for a different balance of capabilities and performance. In this exercise, you'll use the **gpt-5.1-mini** model, which is a good model for summarizing and generating natural language and code. For more information about the available models in Azure OpenAI, see [Models](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/models) in the Azure OpenAI documentation.
+    ![](../media/L2T2S7-1209.png)
+
+    > **Note:** If you see a message saying you don't have permission to create agents in this project, you can ignore it. This lab doesn't use agents.
+
+    > **Note:** Azure OpenAI includes multiple models, each optimized for a different balance of capabilities and performance. In this exercise, you'll use the **gpt-5-mini** model, which is a good model for summarizing and generating natural language and code. For more information about the available models in Azure OpenAI, see [Models](https://learn.microsoft.com/azure/cognitive-services/openai/concepts/models) in the Azure OpenAI documentation.
 
 <validation step="c0201c1d-99bf-4da8-a99f-59a46219f377" />
 
@@ -127,25 +129,25 @@ In this task, you will set up a development environment using Azure Cloud Shell.
 
 1. Open the **[Azure portal](https://portal.azure.com?azure-portal=true)**, select the **[>_]** (*Cloud Shell*) button at the top of the page to the right of the search box. A Cloud Shell pane will open at the bottom of the portal.
 
-     ![Screenshot of starting Cloud Shell by clicking on the icon to the right of the top search box.](../media/L2T2S1.png)
+     ![Screenshot of starting Cloud Shell by clicking on the icon to the right of the top search box.](../media/L2T3S1-1209.png)
 
      >**Note:** If you can't find Cloud Shell, click on the **ellipsis (...) (1)** and then select **Cloud Shell (2)** from the menu.
 
      ![](../media/180625(14).png)
 
-2. The first time you open the Cloud Shell, you may be prompted to choose the type of shell you want to use (*Bash* or *PowerShell*). Select **Bash**. If you don't see this option, skip the step.
+1. The first time you open the Cloud Shell, you may be prompted to choose the type of shell you want to use (*Bash* or *PowerShell*). Select **Bash**. If you don't see this option, skip the step.
 
-    ![](../media/bash.png)
+    ![](../media/L2T3S2-1209.png)
 
-3. Within the **Getting started** page, select **Mount storage account (1)**, select your **Subscription (2)** from the dropdown and click **Apply (3)**.
+1. Within the **Getting started** page, select **Mount storage account (1)**, select your **Storage account subscription (2)** from the dropdown and click **Apply (3)**.
 
-   ![](../media/mountstrg.png)
+   ![](../media/L2T3S3-1209.png)
 
-4. Within the **Mount storage account** page, select **I want to create a storage account (1)** and click **Next (2)**.
+1. Within the **Mount storage account** page, select **I want to create a storage account (1)** and click **Next (2)**.
 
-   ![](../media/csanext.png)
+   ![](../media/L2T3S4-1209.png)
 
-5. On the **Create storage account** page, enter the following details:
+1. On the **Create storage account** page, enter the following details:
 
     - Subscription: Choose the **Default subscription (1)**.
 
@@ -159,20 +161,20 @@ In this task, you will set up a development environment using Azure Cloud Shell.
 
     - Click **Create (6)**
 
-        ![](../media/csacreate.png)
+        ![](../media/L2T3S5-1209.png)
 
-6. Note that you can resize the cloud shell by dragging the separator bar at the top of the page, or by using the **&#8212;**, **&#9723;**, and **X** icons at the top right of the page to minimize, maximize, and close the pane. For more information about using the Azure Cloud Shell, see the [Azure Cloud Shell documentation](https://docs.microsoft.com/azure/cloud-shell/overview). 
+1. Note that you can resizethe cloud shell by dragging the separator bar at the top of the page, or by using the **&#8212;**, **&#9723;**, and **X** icons at the top right of the page to minimize, maximize, and close the pane. For more information about using the Azure Cloud Shell, see the [Azure Cloud Shell documentation](https://docs.microsoft.com/azure/cloud-shell/overview). 
 
-8. Once the terminal starts, enter the following command to download the sample application and save it to a folder called `azure-openai`.
+1. Once the terminal starts, enter the following commands to download the sample application and save it to a folder called `mslearn-openai`.
 
     ```bash
    rm -r mslearn-openai -f
    git clone https://github.com/microsoftlearning/mslearn-openai mslearn-openai
     ```
 
-    ![](../media/L2T2S8-1507.png)    
-  
-9. The files are downloaded to a folder named **mslearn-openai**. Navigate to the lab files for this exercise using the following command.
+    ![](../media/L2T3S6-1209.png)
+
+1. The files are downloadedto a folder named **mslearn-openai**. Navigate to the lab files for this exercise using the following command.
 
     ```bash
    cd mslearn-openai/Labfiles/01-app-develop
@@ -180,13 +182,13 @@ In this task, you will set up a development environment using Azure Cloud Shell.
 
     >**Note**: Applications for both **C#** and **Python** have been provided, as well as a sample text file you'll use to test the summarization. Both apps feature the same functionality.
 
-10. Open the built-in code editor and observe the text file that you'll be summarizing with your model. Use the following command to open the lab files in the code editor.
+1. Open the built-in code editorand observe the text file that you'll be summarizing with your model. Use the following command to open the lab files in the code editor.
 
     ```bash
     code .
     ```
 
-      ![](../media/code-editor.png)
+      ![](../media/L2T3S7-1209.png)
 
 <validation step="c83e5778-f8f1-451e-91ef-8e9728676797" />
 
@@ -238,7 +240,7 @@ In this task, you will configure the application to connect with the Azure OpenA
 
     - **C#:**
      
-      ![](../media/nlp26.png)
+      ![](../media/L2T4S1-1209.png)
 
     - **Python:**
      
@@ -273,7 +275,7 @@ In this task, you will configure the application to connect with the Azure OpenA
     using OpenAI.Chat;
     ```
 
-     ![](../media/L2T3S6-1507.png) 
+     ![](../media/L2T4S2-1209.png) 
 
     **Python:** application.py
 
@@ -296,7 +298,7 @@ In this task, you will configure the application to connect with the Azure OpenA
     ChatClient chatClient = azureClient.GetChatClient(oaiDeploymentName);
     ```
 
-     ![](../media/L2T3S7-1507.png)  
+     ![](../media/L2T4S3-1209.png)  
 
     **Python:** application.py
 
@@ -335,7 +337,7 @@ In this task, you will configure the application to connect with the Azure OpenA
       Console.WriteLine($"{completion.Role}: {completion.Content[0].Text}");
     ```
 
-     ![](../media/L2T3S8-1507.png)      
+     ![](../media/L2T4S4-1209.png)      
 
     **Python:** application.py
 
@@ -541,13 +543,13 @@ In this task, you will run the application and interact with the Azure OpenAI mo
 
 1. In the interactive terminal pane, ensure the folder context is the folder for your preferred language. Then, enter the following command to run the application.
 
-    ![](../media/csharpdir.png)  
-
     - **C#:** `dotnet run`
 
-        ![](../media/pydir.png) 
-    
+        ![](../media/L2T5S1-1209.png)
+
     - **Python:** `python application.py`
+
+        ![](../media/pydir.png)
 
       > **Tip:** You can use the **Maximize panel size** (**^**) icon in the terminal toolbar to see more of the console text.
 
@@ -559,13 +561,13 @@ In this task, you will run the application and interact with the Azure OpenAI mo
    You are an AI assistant
    ```
 
-    ![](../media/img-01-22.png)   
+    ![](../media/L2T5S2-1209.png)   
    
      >**Note:** The system message should be given in `system.txt` in C# or Python. Follow the same steps for the remaining prompts.
 
 1. In the terminal, press **Enter** to continue.
 
-    ![](../media/img-01-23.png) 
+    ![](../media/L2T5S3-1209.png) 
    
 1. In the Enter user message prompt, give the following message.
 
@@ -575,7 +577,7 @@ In this task, you will run the application and interact with the Azure OpenAI mo
    Write an intro for a new wildlife Rescue 
    ```
 
-    ![](../media/new/w1.png)   
+    ![](../media/L2T5S4-1209.png)   
 
     >**Note:** The user message should be entered in the terminal in C# or Python. Follow the same steps for the remaining prompts.
 
@@ -631,7 +633,7 @@ In this task, you will run the application and interact with the Azure OpenAI mo
 
 1. Close the Cloudshell.
 
-    ![](../media/new/w2.png)
+    ![](../media/L2T5S5-1209.png)
 
 ## Summary
 
