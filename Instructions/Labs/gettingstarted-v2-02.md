@@ -4,104 +4,104 @@
 
 ## Overview
 
-This lab explores the Azure OpenAI Service, enabling integration of OpenAI's advanced AI models into applications. You'll provision the service, deploy a model, configure an application in Cloud Shell, test its functionality, and manage conversation history for improved user interactions.
+This lab shows you how to use Azure OpenAI in Microsoft Foundry from your own application. You will provision a Microsoft Foundry resource, deploy a gpt-5-mini model, set up a sample application in Azure Cloud Shell, connect it to your deployment with the Azure OpenAI SDK, and test how system and user messages change the model's responses.
 
 ## Objective
 
-This lab provides hands-on experience with Azure OpenAI resources, including provisioning a resource, deploying a model, setting up and configuring an application in Cloud Shell, testing its functionality, and maintaining conversation history. By the end of this lab, you will be able to:
+This lab provides hands-on experience with integrating Azure OpenAI into an application. By the end of this lab, you will be able to:
 
-- **Use Azure OpenAI SDKs in your app:** This hands-on exercise demonstrates how to integrate Azure OpenAI SDKs into your application to improve AI capabilities. Participants will integrate and use Azure OpenAI SDKs within their application.
+- **Use Azure OpenAI SDKs in your app:** Provision a Microsoft Foundry resource, deploy a gpt-5-mini model, configure a C# or Python application in Cloud Shell with your endpoint, key, and deployment name, and call the model from code using different system and user messages.
 
 ## Pre-requisites
 
-- **Development Skills:** Basic programming knowledge and experience with APIs and SDKs.
+Participants should have basic knowledge and understanding of the following:
 
-- **AI Concepts:** Understanding prompt engineering, code development, and image generation using models such as DALL-E.
+- **Development Skills:** Basic programming knowledge in C# or Python, and experience working with APIs and SDKs.
 
-- **Content Management:** Understanding data integration for RAG and content filtering techniques.
+- **Azure Portal:** Navigating the Azure portal and working with resources and resource groups.
+
+- **Generative AI Concepts:** A basic understanding of prompts, including system messages and user messages.
 
 ## Architecture
 
-The architecture leverages Azure OpenAI Service to provision a resource, deploy models, and set up an application in Cloud Shell. The workflow involves configuring, testing, and maintaining the application, enabling efficient AI-driven solutions with Azure’s scalability and secure infrastructure.
+The architecture uses Azure OpenAI in Microsoft Foundry together with Azure Cloud Shell. You create a Microsoft Foundry resource in an existing resource group and deploy a gpt-5-mini model to it. You then clone a sample application in Cloud Shell, configure it with the resource's endpoint, key, and deployment name, and run it to send prompts to the model through the Azure OpenAI SDK.
 
 ## Architecture Diagram
 
- ![](../media/lab2arc.JPG)
+![](../media/lab2arc.JPG)
 
 ## Explanation of Components
 
 The architecture for this lab involves the following key components:
 
-- **Azure OpenAI Resource:** Provision an Azure OpenAI resource to access OpenAI’s advanced AI models and integrate them into custom applications.
+- **Microsoft Foundry Resource:** The Azure resource that gives you access to Azure OpenAI models, along with the endpoint and keys your application uses to call them.
 
-- **Model Deployment:** Deploy an OpenAI model to enable functionality for testing and application use cases.
+- **Model Deployment:** A gpt-5-mini deployment named **text-turbo** that your application sends its requests to.
 
-- **Application Setup:** Set up an application in Cloud Shell to interact with the deployed model and test its capabilities.
+- **Azure Cloud Shell:** A browser-based shell with a built-in code editor, where you clone, configure, and run the sample application.
 
-- **Application Configuration:** Configure the application to meet specific requirements, ensuring seamless integration with Azure OpenAI services.
-
-- **Application Testing:** Test the application to validate its performance, ensuring it interacts effectively with the deployed model.
+- **Sample Application:** A C# or Python console application that uses the Azure OpenAI SDK to send system and user messages to the deployed model and display its responses.
 
 ## Getting Started with Lab
 
-Welcome to your Get Started with Azure OpenAI Service Workshop! We've prepared a seamless environment for you to explore and learn about Azure services. Let's begin by making the most of this experience.
+Welcome to your Integrate Azure OpenAI into your app workshop! We've prepared a seamless environment for you to explore and learn about Azure services. Let's begin by making the most of this experience.
 
 ## Accessing Your Lab Environment
 
 Once you're ready to dive in, your virtual machine and the **Guide** will be right at your fingertips within your web browser.
 
-   ![](../media/img-01-14.png "Lab Environment")
+![](../media/img-01-14.png "Lab Environment")
 
 ## Virtual Machine & Lab Guide
- 
+
 Your virtual machine is your workhorse throughout the workshop. The lab guide is your roadmap to success.
 
 ## Lab Guide Zoom In/Zoom Out
 
 To adjust the zoom level for the environment page, click the **A↕ : 100%** icon located next to the timer in the lab environment.
 
-   ![Manage Your Virtual Machine](../media/img-01-15.png)
+![Manage Your Virtual Machine](../media/img-01-15.png)
 
 ## Exploring Your Lab Resources
- 
+
 To get a better understanding of your lab resources and credentials, navigate to the **Environment** tab.
 
-   ![](../media/env-0707.png)
+![](../media/env-0707.png)
 
 ## Utilizing the Split Window Feature
- 
+
 For your convenience, you can open the lab guide in a separate window by selecting the **Split Window** button from the top right corner.
 
 ![](../media/split-0707.png)
-  
+
 ## Managing Your Virtual Machine
- 
+
 Feel free to **Start, Restart, or Stop (2)** your virtual machine as needed from the **Resources (1)** tab. Your experience is in your hands!
- 
+
 ![Manage Your Virtual Machine](../media/RT1.png)
 
 ## Let's Get Started with Azure Portal
- 
+
 1. On your virtual machine, click on the **Azure Portal** icon as shown below:
- 
-      ![Launch Azure Portal](../media/sc900-image(1).png)
-    
-2. You'll see the **Sign in to continue to Microsoft Azure** tab. Here, enter your credentials:
- 
+
+   ![Launch Azure Portal](../media/sc900-image(1).png)
+
+1. You'll see the **Sign in to continue to Microsoft Azure** tab. Here, enter your credentials:
+
    - **Email/Username:** <inject key="AzureAdUserEmail"></inject>
- 
-       ![Enter Your Username](../media/sc900-image-1.png)
- 
-3. Next, provide your Temporary Access Pass:
- 
+
+     ![Enter Your Username](../media/sc900-image-1.png)
+
+1. Next, provide your Temporary Access Pass:
+
    - **Temporary Access Pass:** <inject key="AzureAdUserPassword"></inject>
- 
-       ![](../media/pwrd1.png)
- 
-4. In the **Stay signed in?** pop-up, click **Yes**.
+
+     ![](../media/pwrd1.png)
+
+1. In the **Stay signed in?** pop-up, click **Yes**.
 
    ![](../media/stay-signed-0707.png)
- 
+
 ## Support Contact
 
 The CloudLabs support team is available 24/7, 365 days a year, via email and live chat to ensure seamless assistance at any time. We offer dedicated support channels tailored specifically for both learners and instructors, ensuring that all your needs are promptly and efficiently addressed.
