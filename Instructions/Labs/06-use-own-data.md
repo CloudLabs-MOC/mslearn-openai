@@ -18,19 +18,19 @@ In this lab, you will complete the following tasks:
 
 ## Estimated time: 60 minutes
 
-### Task 1: Provision a Microsoft Foundry  resource
+### Task 1: Provision a Microsoft Foundry resource
 
-In this task , you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
+In this task, you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
 
 1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** from the results.
 
-   ![](../media/mf-1.png)
+   ![](../media/L5T1S1-1209.png)
 
-1. On the **Microsoft Foundry** overview pane, select **Create a resource**
+1. On the **Microsoft Foundry** page, select **Overview (1)**, then click **Create a Foundry resource (2)**.
 
-   ![](../media/mf-2.png)
+   ![](../media/L5T1S2-1209.png)
 
-1. Create an **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
+1. Create a **Foundry** resource using the settings below, then click **Review + create (6)**, leaving all other options at their defaults.
     
     - Subscription: **Default Subscription (1)**
     
@@ -42,13 +42,13 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
     
     - Default project name: **proj-default (5)**
   
-      ![](../media/mf-3.png)
+      ![](../media/L6T1S3-1210.png)
 
 1. Under the **Review + create** tab, click on **Create**.
 
 1. Wait for deployment to complete. Click on **Go to resource** to navigate to the deployed foundry resource in the Azure portal.
 
-      ![](../media/mf-4.png)
+      ![](../media/L6T1S5-1210.png)
 
 1. To capture the Keys and Endpoints values, on **OpenAI-Lab06-<inject key="DeploymentID" enableCopy="false"></inject>** blade:
 
@@ -58,7 +58,7 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
     
     - Select **OpenAI (3)**, copy the **Endpoint (4)** API URL by clicking on copy to clipboard. Paste it in a text editor such as notepad for later use.
     
-        ![](../media/mf-5.png "Keys and Endpoints")
+        ![](../media/L6T1S6-1210.png "Keys and Endpoints")
 
 <validation step="324aa14e-e7b9-4856-8b46-9a8ce2422139" />
 
@@ -71,29 +71,27 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
 
 In this task, you'll deploy a specific AI model instance within your Azure OpenAI resource to integrate advanced language capabilities into your applications.
 
-1. In the Foundry resource pane, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
+1. On the **Overview** page of your Foundry resource, click **Go to Foundry portal (1)**, which will navigate to **Microsoft Foundry**.
 
-    ![](../media/mf-6.png)
+    ![](../media/L5T2S1-1209.png)
 
-1. Click **View deployments** under Use a model.
+    >**Note:** If the **All resources** page opens, select the **proj-default** project.
 
-    ![](../media/SS-1.png)
+1. On the project home page, click **View deployments (1)** under **Use a model**.
+
+    ![](../media/L5T2S2-1209.png)
    
 1. On Deployments tab, click **Deploy (1)**, and choose **Deploy a base model (2)**.
 
-     ![](../media/SS-2.png)
+     ![](../media/L5T2S3-1209.png)
 
 1. Search for **gpt-5-mini (1)** in the search bar, select **gpt-5-mini (2)**.
 
-     ![](../media/L1T2S3a-0707.png) 
+     ![](../media/L6T2S4-1210.png) 
 
-1. On **gpt-5-mini** details page, click on **Custom deploy**.
+1. On the **gpt-5-mini** details page, click **Deploy (1)**, then select **Custom settings (2)**.
 
-   ![](../media/L1T2S4-0707.png)
-
-      >**Note:** If the **Custom Deploy** option is not visible, click **Deploy**, then select **Custom settings**.
-
-      >![](../media/mf-7.png)
+   ![](../media/L6T2S5-1210.png)
 
 1. Within the **Deploy gpt-5-mini** pop-up interface, enter the following details:
 
@@ -107,7 +105,7 @@ In this task, you'll deploy a specific AI model instance within your Azure OpenA
 
     - Click on **Deploy (5)**
 
-         ![](../media/new-b1.png)
+         ![](../media/L6T2S6-1210.png)
 
 1. This will deploy a model that you will use as you proceed.
 
@@ -170,7 +168,7 @@ In this task, you will observe how the base model responds to queries without an
 
     ![](../media/mf-10.png)
 
-1. On Playgorund tab, under **tool** section click **Upload files**.
+1. On the **Playground** tab, under **tool** section click **Upload files**.
 
     ![](../media/d-5.png)
 
