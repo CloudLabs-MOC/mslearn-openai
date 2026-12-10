@@ -214,7 +214,7 @@ In this task, you will ask the same questions as before in the chat section afte
 
 1. You'll notice a very different response this time, with specifics about certain hotels and a mention of Margie's Travel, as well as references to where the information provided came from. If you open the PDF reference listed in the response, you'll see the same hotels as the model provided. Try asking it about other cities included in the grounding data, which are Dubai, Las Vegas, London, and San Francisco.
 
-    >**Note:** **Add your data** is still in preview and might not always behave as expected for this feature, such as giving the incorrect reference for a city not included in the grounding data.
+    >**Note:** The model might not always behave as expected, such as giving an incorrect reference for a city that is not included in the grounding data.
 
 ## Task 6: Set up an application in Cloud Shell
 
@@ -369,16 +369,10 @@ In this task, you will complete key parts of the application to enable it to use
     dotnet workload restore
     ```
 
-1. Enter the following command to add the `Azure.AI.OpenAI` NuGet package to your project, which is necessary for integrating with Azure OpenAI services.
+1. Enter the following command to add the `OpenAI` NuGet package to your project. It connects to Azure OpenAI through the v1 API.
 
     ```
-    dotnet add package Azure.AI.OpenAI --version 2.1.0
-    dotnet add package Azure.Search.Documents --version 11.6.0
-    ```
-
-    ```
-    dotnet add package Azure.AI.OpenAI --prerelease
-    dotnet add package OpenAI --prerelease
+    dotnet add package OpenAI --version 2.14.0
     ```
 
 1. If you prefer **Python**, navigate to the **Python** folder and install the necessary packages using the commands below:

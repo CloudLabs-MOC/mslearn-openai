@@ -311,7 +311,7 @@ In this task, you will complete key parts of the provided C# or Python applicati
       </PropertyGroup>
 
       <ItemGroup>
-        <PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
+        <PackageReference Include="OpenAI" Version="2.14.0" />
         <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.*" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.*" />
       </ItemGroup>
@@ -354,7 +354,7 @@ In this task, you will complete key parts of the provided C# or Python applicati
 
     ```bash
     cd CSharp
-    dotnet add package Azure.AI.OpenAI --version 2.1.0
+    dotnet add package OpenAI --version 2.14.0
     ```
 
     >**Note:** Azure Cloud Shell includes the .NET 9 SDK, so you don't need to install .NET separately.
@@ -364,7 +364,7 @@ In this task, you will complete key parts of the provided C# or Python applicati
     ```bash
     cd Python
     pip install python-dotenv
-    pip install openai==1.56.2
+    pip install openai
     ```
 
     ![](../media/L2T3S9python-0205.png)
@@ -372,55 +372,52 @@ In this task, you will complete key parts of the provided C# or Python applicati
       > **Note:** If you receive a permission error after executing the installation command as shown in the above image, please run the below command for installation.
       > ```bash
       > pip install --user python-dotenv
-      > pip install --user openai==1.56.2
+      > pip install --user openai
       > ```
 
-1. Open the code file for your language, and replace the comment **Add Azure OpenAI packages** with the code to add the Azure OpenAI SDK libraries.
+1. Open the code file for your language, and replace the comment **Add Azure OpenAI packages** with the code to add the OpenAI SDK libraries, which connect to Azure OpenAI through the v1 API.
 
     **C#:** Program.cs
 
     ```csharp
     // Add Azure OpenAI packages
-    using Azure.AI.OpenAI;
+    using OpenAI;
     using OpenAI.Chat;
     using System.ClientModel;
     ```
 
-      ![](../media/L3T5S3-1209.png)
 
     **Python:** prompt-engineering.py
 
     ```python
     # Add Azure OpenAI import
-    from openai import AsyncAzureOpenAI
+    from openai import AsyncOpenAI
     ```
 
-      ![](../media/L3T3S10p1707.png)
 
 1. Add the necessary code for configuring the client.
 
     **C#:** Program.cs - Add the code in the **Initialize the Azure OpenAI client** section
 
     ```csharp
-    // Initialize the Azure OpenAI client
-    AzureOpenAIClient azureClient = new(new Uri(oaiEndpoint), new ApiKeyCredential(oaiKey));
-    ChatClient chatClient = azureClient.GetChatClient(oaiModelName);
+    // Initialize the OpenAI client for the Azure OpenAI v1 endpoint
+    ChatClient chatClient = new(
+        model: oaiModelName,
+        credential: new ApiKeyCredential(oaiKey),
+        options: new OpenAIClientOptions { Endpoint = new Uri(oaiEndpoint.TrimEnd('/') + "/openai/v1/") });
     ```
 
-      ![](../media/L3T5S4-1209.png)
 
     **Python:** prompt-engineering.py - Add the code in the **Set OpenAI configuration settings** section
 
     ```python
     # Configure the Azure OpenAI client
-    client = AsyncAzureOpenAI(
-        azure_endpoint = azure_oai_endpoint, 
-        api_key=azure_oai_key,  
-        api_version="2024-02-15-preview"
-        )
+    client = AsyncOpenAI(
+        base_url=azure_oai_endpoint.rstrip("/") + "/openai/v1/",
+        api_key=azure_oai_key
+    )
     ```
 
-      ![](../media/L3T3S11p-1707.png)
 
     >**Note:** Make sure to indent the code by eliminating any extra white spaces after pasting it into the code editor.
 
@@ -478,10 +475,9 @@ In this task, you will complete key parts of the provided C# or Python applicati
     using System.Text.Json;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.Configuration.Json;
-    using Azure;
 
     // Add Azure OpenAI packages
-    using Azure.AI.OpenAI;
+    using OpenAI;
     using OpenAI.Chat;
     using System.ClientModel;
 
@@ -538,9 +534,11 @@ In this task, you will complete key parts of the provided C# or Python applicati
             return;
         }
         
-        // Initialize the Azure OpenAI client
-        AzureOpenAIClient azureClient = new(new Uri(oaiEndpoint), new ApiKeyCredential(oaiKey));
-        ChatClient chatClient = azureClient.GetChatClient(oaiModelName);
+        // Initialize the OpenAI client for the Azure OpenAI v1 endpoint
+        ChatClient chatClient = new(
+            model: oaiModelName,
+            credential: new ApiKeyCredential(oaiKey),
+            options: new OpenAIClientOptions { Endpoint = new Uri(oaiEndpoint.TrimEnd('/') + "/openai/v1/") });
 
         // Read text file into system and user prompts
         string[] prompts = System.IO.File.ReadAllLines(fileText);
@@ -584,7 +582,7 @@ In this task, you will complete key parts of the provided C# or Python applicati
     
     # Add OpenAI import
     # Add Azure OpenAI package
-    from openai import AsyncAzureOpenAI
+    from openai import AsyncOpenAI
     
     # Set to True to print the full response from OpenAI for each call
     printFullResponse = False
@@ -599,11 +597,10 @@ In this task, you will complete key parts of the provided C# or Python applicati
             
             # Set OpenAI configuration settings
             # Configure the Azure OpenAI client
-            client = AsyncAzureOpenAI(
-                azure_endpoint = azure_oai_endpoint, 
-                api_key=azure_oai_key,  
-                api_version="2024-02-15-preview"
-                )
+            client = AsyncOpenAI(
+                base_url=azure_oai_endpoint.rstrip("/") + "/openai/v1/",
+                api_key=azure_oai_key
+            )
         
     
             while True:
@@ -692,7 +689,7 @@ In this task, you will run your configured app to send a request to your model a
        >pip uninstall -y openai
        >rm -rf /home/odl_user/.local/lib/python3.12/site-packages/openai
        >rm -rf /home/odl_user/.local/lib/python3.12/site-packages/openai-*
-       >pip install --user --no-cache-dir openai==1.56.2
+       >pip install --user --no-cache-dir openai
        >```
 
        > **Tip:** You can maximize the Cloud Shell pane by using the **&#9723;** icon at the top right of the pane to see more of the console text.
