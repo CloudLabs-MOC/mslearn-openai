@@ -1,14 +1,14 @@
-# Add your data for RAG with Azure OpenAI Service
+# Explore content filters in Azure OpenAI
 
 ### Overall Estimated Duration: 1 hour
 
 ## Overview
 
-This lab explores the Azure OpenAI Service, where you'll provision the service, deploy a model, generate natural language output, and interact with the model using your own data. You'll also set up, configure, and run an application. By the end of this lab, you'll enhance your ability to create AI-driven applications with Azure.
+This lab explores the content filters in Azure OpenAI, where you'll provision a Microsoft Foundry resource, deploy a gpt-5-mini model, generate natural language output with an agent, and create a guardrail that applies content filters to the agent and model. By the end of this lab, you'll understand how content filters help prevent harmful output.
 
 ## Objective
 
-This lab provides hands-on experience with Azure OpenAI resources, including provisioning a resource, deploying a model, generating natural language output, and setting up, configuring, and running an application. By the end of this lab, you will be able to:
+This lab provides hands-on experience with Azure OpenAI in Microsoft Foundry, including provisioning a Microsoft Foundry resource, deploying a model, generating natural language output with an agent, and creating a guardrail. By the end of this lab, you will be able to:
 
 - **Explore content filters in Azure OpenAI:** This hands-on exercise demonstrates how to construct and maintain content filters in Azure OpenAI to control and refine generated outputs. Participants will learn about and implement content filters in Azure OpenAI to control and refine created material.
 
@@ -16,13 +16,13 @@ This lab provides hands-on experience with Azure OpenAI resources, including pro
 
 - **Development Skills:** Basic programming knowledge and experience with APIs and SDKs.
 
-- **AI Concepts:** Understanding prompt engineering, code development, and image generation using models such as DALL-E.
+- **AI Concepts:** Understanding prompt engineering and responsible AI concepts such as content filtering.
 
-- **Content Management:** Understanding data integration for RAG and content filtering techniques.
+- **Content Management:** Understanding content filtering techniques and harm categories.
 
 ## Architecture
 
-The architecture leverages Azure OpenAI Service to provision resources, deploy models, and generate natural language output. It includes setting up, configuring, testing, and running an application, enabling AI-driven solutions with Azure’s scalability and security.
+The architecture leverages Azure OpenAI in Microsoft Foundry to provision resources, deploy models, generate natural language output with an agent, and apply guardrails with content filters, enabling responsible AI solutions with Azure’s scalability and security.
 
 ## Architecture Diagram
 
@@ -32,11 +32,13 @@ The architecture leverages Azure OpenAI Service to provision resources, deploy m
 
 The architecture for this lab involves the following key components:
 
-- **Azure OpenAI Resource:** Provision an Azure OpenAI resource to access OpenAI’s advanced AI models, enabling integration with custom applications.
+- **Microsoft Foundry Resource:** Provision a Microsoft Foundry resource to access OpenAI’s advanced AI models, enabling integration with custom applications.
 
 - **Model Deployment:** Deploy an OpenAI model to access and utilize its functionality for testing and application use cases.
 
-- **Natural Language Output Generation:** Generate natural language output using the deployed model to process and understand data, enhancing the application’s capabilities.
+- **Natural Language Output Generation:** Generate natural language output using an agent based on the deployed model.
+
+- **Guardrails:** Create a guardrail with content filters for hate, sexual, self-harm, and violence, and assign it to the agent and model.
 
 ## Getting Started with Lab
 
