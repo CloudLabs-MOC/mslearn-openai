@@ -1,14 +1,14 @@
 # Add your data for RAG with Azure OpenAI Service
 
-### Overall Estimated Duration: 2 hour
+### Overall Estimated Duration: 1 hour
 
 ## Overview
 
-This lab explores the Azure OpenAI Service, where you'll provision the service, deploy a model, connect your own data in the chat playground, interact with a model grounded in your data, and set up, configure, and run an application. By the end of this lab, you'll enhance your ability to create AI-driven applications with Azure.
+This lab explores the Azure OpenAI Service, where you'll provision a Microsoft Foundry resource, deploy a gpt-5-mini model, attach your own data to an agent, interact with a model grounded in your data, and set up, configure, and run an application. By the end of this lab, you'll enhance your ability to create AI-driven applications with Azure.
 
 ## Objective
 
-This lab provides hands-on experience with Azure OpenAI resources, including provisioning a resource, deploying a model, connecting your data in the chat playground, setting up and configuring an application in Cloud Shell, and running the application. By the end of this lab, you will be able to:
+This lab provides hands-on experience with Azure OpenAI resources, including provisioning a Microsoft Foundry resource, deploying a model, attaching your data to an agent, setting up and configuring an application in Cloud Shell, and running the application. By the end of this lab, you will be able to:
 
 - **Add your data for RAG using Azure OpenAI Service:** This hands-on exercise will help you integrate your data with the Azure OpenAI Service for Retrieval-Augmented Generation (RAG) to improve AI responses. Participants will integrate data into the Azure OpenAI Service to boost AI-powered retrieval and generation.
 
@@ -16,7 +16,7 @@ This lab provides hands-on experience with Azure OpenAI resources, including pro
 
 - **Development Skills:** Basic programming knowledge and experience with APIs and SDKs.
 
-- **AI Concepts:** Understanding prompt engineering, code development, and image generation using models such as DALL-E.
+- **AI Concepts:** Understanding prompt engineering, code development, and Retrieval-Augmented Generation (RAG) using models such as gpt-5-mini.
 
 - **Content Management:** Understanding data integration for RAG and content filtering techniques.
 
@@ -32,19 +32,19 @@ The architecture leverages Azure OpenAI Service to provision resources, deploy m
 
 The architecture for this lab involves the following key components:
 
-- **Azure OpenAI Resource:** Provision an Azure OpenAI resource to access OpenAI’s advanced AI models, enabling integration with custom applications.
+- **Microsoft Foundry Resource:** Provision a Microsoft Foundry resource to access OpenAI’s advanced AI models, enabling integration with custom applications.
 
 - **Model Deployment:** Deploy an OpenAI model to access and utilize its functionality for testing and application use cases.
 
 - **Chat Behavior Exploration:** Observe the normal chat behavior without adding custom data, interacting with the model's default capabilities.
 
-- **Data Integration:** Connect your own data to the chat playground to ground the model’s responses in your custom content.
+- **Data Integration:** Upload your own data to an agent in the Microsoft Foundry portal to ground the model’s responses in your custom content.
 
 - **Chat with Data-Driven Model:** Interact with a model grounded in your own data, enhancing the relevance and accuracy of the responses.
 
 - **Application Configuration:** Configure the application to ensure smooth integration with Azure OpenAI services and meet specific requirements.
 
-- **Run the Application:** Execute the application to validate the image generation functionality and confirm proper interaction with the deployed model.
+- **Run the Application:** Execute the application to query your grounded data and confirm proper interaction with the deployed model.
 
 ## Getting Started with Lab
 

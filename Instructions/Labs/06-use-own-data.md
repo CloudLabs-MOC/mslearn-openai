@@ -18,19 +18,19 @@ In this lab, you will complete the following tasks:
 
 ## Estimated time: 60 minutes
 
-### Task 1: Provision a Microsoft Foundry  resource
+### Task 1: Provision a Microsoft Foundry resource
 
-In this task , you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
+In this task, you'll create an Azure resource in the Azure portal, selecting the Microsoft Foundry service and configuring settings such as region and pricing tier. This setup allows you to integrate OpenAI's advanced language models into your applications.
 
 1. In the **Azure portal**, search for **Microsoft Foundry (1)** and select **Microsoft Foundry (2)** from the results.
 
-   ![](../media/mf-1.png)
+   ![](../media/L5T1S1-1209.png)
 
-1. On the **Microsoft Foundry** overview pane, select **Create a resource**
+1. On the **Microsoft Foundry** page, select **Overview (1)**, then click **Create a Foundry resource (2)**.
 
-   ![](../media/mf-2.png)
+   ![](../media/L5T1S2-1209.png)
 
-1. Create an **Foundry** resource using the settings below, then click **Review + create (6)** , leaving all other options at their defaults.
+1. Create a **Foundry** resource using the settings below, then click **Review + create (6)**, leaving all other options at their defaults.
     
     - Subscription: **Default Subscription (1)**
     
@@ -42,13 +42,13 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
     
     - Default project name: **proj-default (5)**
   
-      ![](../media/mf-3.png)
+      ![](../media/L6T1S3-1210.png)
 
 1. Under the **Review + create** tab, click on **Create**.
 
 1. Wait for deployment to complete. Click on **Go to resource** to navigate to the deployed foundry resource in the Azure portal.
 
-      ![](../media/mf-4.png)
+      ![](../media/L6T1S5-1210.png)
 
 1. To capture the Keys and Endpoints values, on **OpenAI-Lab06-<inject key="DeploymentID" enableCopy="false"></inject>** blade:
 
@@ -58,7 +58,7 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
     
     - Select **OpenAI (3)**, copy the **Endpoint (4)** API URL by clicking on copy to clipboard. Paste it in a text editor such as notepad for later use.
     
-        ![](../media/mf-5.png "Keys and Endpoints")
+        ![](../media/L6T1S6-1210.png "Keys and Endpoints")
 
 <validation step="324aa14e-e7b9-4856-8b46-9a8ce2422139" />
 
@@ -71,29 +71,27 @@ In this task , you'll create an Azure resource in the Azure portal, selecting th
 
 In this task, you'll deploy a specific AI model instance within your Azure OpenAI resource to integrate advanced language capabilities into your applications.
 
-1. In the Foundry resource pane, click on **Go to Foundry portal**, which will navigate to **Microsoft Foundry**.
+1. On the **Overview** page of your Foundry resource, click **Go to Foundry portal (1)**, which will navigate to **Microsoft Foundry**.
 
-    ![](../media/mf-6.png)
+    ![](../media/L5T2S1-1209.png)
 
-1. Click **View deployments** under Use a model.
+    >**Note:** If the **All resources** page opens, select the **proj-default** project.
 
-    ![](../media/SS-1.png)
+1. On the project home page, click **View deployments (1)** under **Use a model**.
+
+    ![](../media/L5T2S2-1209.png)
    
 1. On Deployments tab, click **Deploy (1)**, and choose **Deploy a base model (2)**.
 
-     ![](../media/SS-2.png)
+     ![](../media/L5T2S3-1209.png)
 
 1. Search for **gpt-5-mini (1)** in the search bar, select **gpt-5-mini (2)**.
 
-     ![](../media/L1T2S3a-0707.png) 
+     ![](../media/L6T2S4-1210.png) 
 
-1. On **gpt-5-mini** details page, click on **Custom deploy**.
+1. On the **gpt-5-mini** details page, click **Deploy (1)**, then select **Custom settings (2)**.
 
-   ![](../media/L1T2S4-0707.png)
-
-      >**Note:** If the **Custom Deploy** option is not visible, click **Deploy**, then select **Custom settings**.
-
-      >![](../media/mf-7.png)
+   ![](../media/L6T2S5-1210.png)
 
 1. Within the **Deploy gpt-5-mini** pop-up interface, enter the following details:
 
@@ -107,7 +105,7 @@ In this task, you'll deploy a specific AI model instance within your Azure OpenA
 
     - Click on **Deploy (5)**
 
-         ![](../media/new-b1.png)
+         ![](../media/L6T2S6-1210.png)
 
 1. This will deploy a model that you will use as you proceed.
 
@@ -134,13 +132,13 @@ Before connecting Azure OpenAI to your data, first observe how the base model re
 
     Try similar questions about tourism and places to stay for other locations that will be included in our grounding data, such as London, or San Francisco. You'll likely get complete responses about areas or neighborhoods, and some general facts about the city.
 
-### Task 4: Connect your data in the chat playground
+### Task 4: Create an AI assistant with your own data
 
-In this task, you will observe how the base model responds to queries without any grounding data before connecting Azure OpenAI to your data.
+In this task, you will download the Margie's Travel brochures, create an agent from your model, and attach the brochures to it as grounding data.
 
 1. In your VM, **Search (1)** and select **Windows Powershell (2)**. 
 
-     ![](../media/d-2.png)
+     ![](../media/L6T4S1-1210.png)
 
 1. Copy and paste the following URL into the powershell window to download the dataset:
 
@@ -148,63 +146,71 @@ In this task, you will observe how the base model responds to queries without an
     curl.exe -L -o "$HOME\Downloads\brochures.zip" https://github.com/MicrosoftLearning/mslearn-openai/raw/main/Labfiles/02-use-own-data/data/brochures.zip
     ```
   
-    ![](../media/d-1.png)
+    ![](../media/L6T4S2-1210.png)
 
 1. In **File Explorer**, navigate to **Downloads (1)**, right-click the **brochures (2)** compressed folder that you downloaded earlier, and select **Extract All… (3)**.
 
-   ![](../media/L067.png)
+   ![](../media/L6T4S3-1210.png)
 
-1. In the **Extract Compressed (Zipped) Folders** window, keep the default extraction location and click **Extract (4)** to extract the files.
+1. In the **Extract Compressed (Zipped) Folders** window, keep the default extraction location and click **Extract (1)**. The files are extracted to the **Downloadsrochures** folder.
 
-   ![](../media/L068.png)
+   ![](../media/L6T4S4-1210.png)
 
-1. Navigate back to foundry portal, open your deployed model, select **Save as agent**.
+1. Navigate back to the **Microsoft Foundry** portal, open your **text-turbo** deployment in the playground, and select **Save as agent (1)**. If you are prompted that the **Foundry User** role is not assigned, click **Assign me (2)**.
 
-     ![](../media/mf-8.png)
+     ![](../media/L6T4S5-1210.png)
 
-    >**Note:** If foundry user role is not assigned, click **Assign me**. Wait for 5 minutes and refresh the page. If **Save as agent** is locked, navigate to agent tab from left navigation and assign from there.
+    >**Note:** After clicking **Assign me**, wait for about 5 minutes and refresh the page. If **Save as agent** is still locked, open **Agents** from the left navigation and assign the role from there.
 
-     ![](../media/mf-9.png)
+1. On **Create an agent** pop-up, enter the Agent name as **text-turbo-agent (1)** and click **Create and open playground (2)**.
 
-1. On **Create an agent** pop-up, enter the Agent name as **text-turbo-agent (1)** and click **Create (2)**.
+    ![](../media/L6T4S6-1210.png)
 
-    ![](../media/mf-10.png)
+1. On the **Playground** tab, select **Setup (1)**, and under the **Tools** section click **Upload files (2)**.
 
-1. On Playgorund tab, under **tool** section click **Upload files**.
+    ![](../media/L6T4S7-1210.png)
 
-    ![](../media/d-5.png)
+1. On the **Attach files** page, keep **Create a new index** selected and click **browse for files (1)**.
 
-1. On the **Attach files** page, click on **Drag and drop files here or browse for files**.
+    ![](../media/L6T4S8-1210.png)
 
-    ![](../media/d-6.png)
+1. In the **Open** window, navigate to the extracted **Downloadsrochures** folder **(1)**. Select all six brochure PDF files **(2)** and then click **Open (3)** to upload them.
 
-1. In the **Open** window, navigate to the extracted **data** folder **(1)**. Select all the brochure PDF files **(2)** and then click **Open (3)** to upload them.
+    ![](../media/L6T4S9-1210.png)
 
-    ![](../media/GM27.png)
+1. Once all the files have been uploaded successfully and the status changes to **Success (1)** for all six files, click **Attach (2)**.
 
-1. Once all the files have been uploaded successfully and the status changes to Success, click **Attach**.
+    ![](../media/L6T4S10-1210.png)
 
-    ![](../media/d-7.png)
+1. The file search tool **(1)** is now added to the agent. Click **Save (2)**.
 
-1. After attaching the files to the agent, click **Save**.
+    ![](../media/L6T4S11-1210.png)
+
+1. In the **Instructions** box, append the following sentence to the existing instructions **(1)** and click **Save (2)**:
+
+    ```
+    Always use the uploaded Margie's Travel brochures to answer, and cite them.
+    ```
+
+    ![](../media/L6T4S12-1210.png)
 
 ## Task 5: Chat with a model grounded in your data
 
 In this task, you will ask the same questions as before in the chat section after adding your data, and observe how the responses differ.
 
-1. In the Agent **Chat** session on the right side, submit the following queries, and review the responses:
+1. Select the **Chat** tab and start a new chat with the **(+)** icon at the top right. Submit the following queries, and review the responses:
 
    ```
    I'd like to take a trip to New York. Where should I stay?
    ```
 
-   ![](../media/d-8.png)
+   ![](../media/L6T5S1-1210.png)
 
    ```
    What are some facts about New York?
    ```
 
-   ![](../media/d-9.png)
+   ![](../media/L6T5S2-1210.png)
 
 1. You'll notice a very different response this time, with specifics about certain hotels and a mention of Margie's Travel, as well as references to where the information provided came from. If you open the PDF reference listed in the response, you'll see the same hotels as the model provided. Try asking it about other cities included in the grounding data, which are Dubai, Las Vegas, London, and San Francisco.
 
@@ -214,25 +220,21 @@ In this task, you will ask the same questions as before in the chat section afte
 
 In this task, you will use a short command-line application running in Cloud Shell on Azure to demonstrate integration with an Azure OpenAI model. Open a new browser tab to access Cloud Shell.
 
-1. In the [Azure portal](https://portal.azure.com?azure-portal=true), select the **[>_] (Cloud Shell)** button at the top of the page to the right of the search box. A Cloud Shell pane will open at the bottom of the portal.
+1. In the [Azure portal](https://portal.azure.com?azure-portal=true), select the **[>_] (Cloud Shell)** button at the top of the page to the right of the search box. If you can't find it, click the **ellipsis (...) (1)** and select **Cloud Shell (2)**. A Cloud Shell pane will open at the bottom of the portal.
 
-    ![](../media/cshell1.png)
-
-    >**Note:** If you can't find Cloud Shell, click on the **ellipsis (...) (1)** and then select **Cloud Shell (2)** from the menu.
-
-    ![](../media/180625(14)1.png)
+    ![](../media/L6T6S1-1210.png)
 
 1. The first time you open the Cloud Shell, you may be prompted to choose the type of shell you want to use (*Bash* or *PowerShell*). Select **Bash**. If you don't see this option, skip the step.
 
-     ![](../media/bash11.png)
+     ![](../media/L6T6S2-1210.png)
 
 1. Within the **Getting started** page, select **Mount storage account (1)**, select your **Subscription (2)** from the dropdown and click **Apply (3)**.
 
-     ![](../media/lab3-02-41.png)
+     ![](../media/L6T6S3-1210.png)
 
 1. Within the **Mount storage account** page, select **I want to create a storage account (1)** and click **Next (2)**.
 
-    ![](../media/csanext1.png)
+    ![](../media/L6T6S4-1210.png)
 
 1. Within the **Create storage account** page, enter the following details:
 
@@ -240,10 +242,10 @@ In this task, you will use a short command-line application running in Cloud She
     - **Resource group:** **openai-<inject key="DeploymentID" enableCopy="false"></inject> (2)**
     - **Region:** Select **<inject key="Region" enableCopy="false" /> (3)**
     - **Storage account name:** **stg<inject key="DeploymentID" enableCopy="false"></inject> (4)**
-    - **File share:** none **(5)**
+    - **File share:** Enter **none** **(5)** (a file share name is required)
     - Click **Create (6)**
 
-       ![](../media/l5-12-st1.png)
+       ![](../media/L6T6S5-1210.png)
 
 4. In the cloud shell pane, enter the following commands to clone the GitHub repo containing the code files for this exercise.
 
@@ -259,6 +261,8 @@ In this task, you will use a short command-line application running in Cloud She
     ```
 
     Applications for both C# and Python have been provided, as well as sample code we'll be using in this lab.
+
+    ![](../media/L6T6S6-1210.png)
 
 5. Open the built-in code editor, and you can observe the code files we'll be using in `sample-code`. Use the following command to open the lab files in the code editor.
 
@@ -292,16 +296,14 @@ In this task, you will complete key parts of the application to enable it to use
         AZURE_OAI_DEPLOYMENT=text-turbo
         ```
 
+        >**Note:** `VECTOR_STORE_ID` is optional. The first run of the Python app uploads the brochures, creates a vector store and prints its ID; add `VECTOR_STORE_ID=<id>` to `.env` to reuse it on later runs.
+
 1. Update the configuration file for your chosen language with the following values:
 
     - **Azure OpenAI endpoint**: Paste the endpoint URL from your Azure OpenAI resource (found on the Keys and Endpoint page in the Azure portal).
     - **Azure OpenAI key**: Paste the key from your Azure OpenAI resource (also on the Keys and Endpoint page).
     - **Azure OpenAI Model**: Enter the name of your model that you created in Task 2.
     - Save your changes after updating these values.
-
-        ![](../media/d-3.png)
-
-        ![](../media/d-4.png)
 
 1. If you're using **C#**, navigate to `CSharp.csproj`, delete the existing code, then replace it with the following code, and then press **Ctrl+S** to save the file. If you prefer python navigate to step 9.
 
@@ -384,8 +386,8 @@ In this task, you will complete key parts of the application to enable it to use
     ```
     cd Python
     python -m venv labenv
-    ./labenv/bin/Activate.ps1
-    pip install --user python-dotenv openai==1.65.2
+    source labenv/bin/activate
+    pip install python-dotenv openai
     ```
 
 1. In the code editor, replace your entire file code.
@@ -548,8 +550,6 @@ In this task, you will complete key parts of the application to enable it to use
 
 In this task, you will run your configured app to send a request to your model and observe the response, noting that the only difference between options is the prompt content while all other parameters (such as token count and temperature) remain consistent.
 
-In this task, you will run the reviewed code to generate some images.
-
 1. In the **Cloudshell** bash terminal, navigate to the folder for your preferred language.
 
 2. In the interactive terminal pane, ensure the folder context is the folder for your preferred language. Then enter the following command to run the application.
@@ -563,9 +563,9 @@ In this task, you will run the reviewed code to generate some images.
         pip install --user --upgrade openai
         ```
 
-3. Review the response to the prompt `Tell me about London`, which should include an answer as well as some details of the data used to ground the prompt, which was obtained from your search service.
+3. Review the response to the prompt `Tell me about London`, which should include an answer grounded in the brochures, followed by the **Source** files it cited, such as **London Brochure.pdf**.
 
-    ![](../media/optown.png)
+    ![](../media/L6T8S1-1210.png)
 
 ## Summary
 
