@@ -582,6 +582,4 @@ If you would like to see the full response from Azure OpenAI, you can set the `p
 
 In this lab, you explored how to use Azure OpenAI Service to generate, explain, and improve code using natural language prompts. You generated code in different programming languages, explained existing code, and simplified functions using the chat playground. You also set up a command-line application in Cloud Shell, configured it to use your Azure OpenAI resource, and ran the application to automate code tasks such as adding comments, writing unit tests, and fixing bugs.
 
-### You have successfully completed the lab. Click on **Next >>** to proceed with the next lab.
-     
-![](../media/new/next.png)
+### You have successfully completed the lab.
