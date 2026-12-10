@@ -216,7 +216,7 @@ In this task, you will configure the application to connect with the Azure OpenA
    </PropertyGroup>
    
     <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
+    <PackageReference Include="OpenAI" Version="2.14.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.*" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.*" />
     </ItemGroup>
@@ -254,7 +254,7 @@ In this task, you will configure the application to connect with the Azure OpenA
 
     ```bash
     cd CSharp
-    dotnet add package Azure.AI.OpenAI --version 2.1.0
+    dotnet add package OpenAI --version 2.14.0
     ```
 
     **Python:** 
@@ -262,29 +262,28 @@ In this task, you will configure the application to connect with the Azure OpenA
     ```bash
     cd Python
     python -m venv labenv
-    pip install python-dotenv openai==1.65.2 --user
+    pip install python-dotenv openai --user
     ```
 
-1. Navigate to your preferred language folder, replace the comment **Add Azure OpenAI package** with code to add the Azure OpenAI SDK library:
+1. Navigate to your preferred language folder, replace the comment **Add Azure OpenAI package** with code to add the OpenAI SDK library, which connects to Azure OpenAI through the v1 API:
 
     **C#:** Program.cs
 
     ```csharp
-    // Add Azure OpenAI packages
-    using Azure.AI.OpenAI;
+    // Add OpenAI packages
+    using OpenAI;
     using OpenAI.Chat;
+    using System.ClientModel;
     ```
 
-     ![](../media/L2T4S2-1209.png) 
 
     **Python:** application.py
 
     ```python
     # Add Azure OpenAI package
-    from openai import AsyncAzureOpenAI
+    from openai import AsyncOpenAI
     ```
 
-     ![](../media/L2T3S6-py.png)
 
      Save the files by right-clicking on the blank space in the file text editor and hit **Save** or use **Ctrl+S**.
 
@@ -293,25 +292,24 @@ In this task, you will configure the application to connect with the Azure OpenA
     **C#:** Program.cs
 
     ```csharp
-    // Configure the Azure OpenAI client
-    AzureOpenAIClient azureClient = new (new Uri(oaiEndpoint), new ApiKeyCredential(oaiKey));
-    ChatClient chatClient = azureClient.GetChatClient(oaiDeploymentName);
+    // Configure the OpenAI client for the Azure OpenAI v1 endpoint
+    ChatClient chatClient = new(
+        model: oaiDeploymentName,
+        credential: new ApiKeyCredential(oaiKey),
+        options: new OpenAIClientOptions { Endpoint = new Uri(oaiEndpoint.TrimEnd('/') + "/openai/v1/") });
     ```
 
-     ![](../media/L2T4S3-1209.png)  
 
     **Python:** application.py
 
     ```python
     # Configure the Azure OpenAI client
-    client = AsyncAzureOpenAI(
-       azure_endpoint = azure_oai_endpoint, 
-       api_key=azure_oai_key,  
-       api_version="2024-02-15-preview"
-      )
+    client = AsyncOpenAI(
+        base_url=azure_oai_endpoint.rstrip("/") + "/openai/v1/",
+        api_key=azure_oai_key
+    )
     ```
 
-     ![](../media/L2T3S7-py.png)   
 
       >**Note:** Ensure the code is properly indented by removing any extra whitespace after pasting it into the code editor.
 
@@ -370,10 +368,9 @@ In this task, you will configure the application to connect with the Azure OpenA
       using System.Text.Json;
       using Microsoft.Extensions.Configuration;
       using Microsoft.Extensions.Configuration.Json;
-      using Azure;
       
       // Add Azure OpenAI packages
-          using Azure.AI.OpenAI;
+          using OpenAI;
           using OpenAI.Chat;
       
       // Build a config object and retrieve user settings.
@@ -438,9 +435,11 @@ In this task, you will configure the application to connect with the Azure OpenA
               return;
           }
       
-      // Configure the Azure OpenAI client
-      AzureOpenAIClient azureClient = new (new Uri(oaiEndpoint), new ApiKeyCredential(oaiKey));
-      ChatClient chatClient = azureClient.GetChatClient(oaiDeploymentName);
+      // Configure the OpenAI client for the Azure OpenAI v1 endpoint
+      ChatClient chatClient = new(
+          model: oaiDeploymentName,
+          credential: new ApiKeyCredential(oaiKey),
+          options: new OpenAIClientOptions { Endpoint = new Uri(oaiEndpoint.TrimEnd('/') + "/openai/v1/") });
       
       // Get response from Azure OpenAI
       
@@ -469,7 +468,7 @@ In this task, you will configure the application to connect with the Azure OpenA
       from dotenv import load_dotenv
       
       # Add Azure OpenAI package
-      from openai import AsyncAzureOpenAI
+      from openai import AsyncOpenAI
       
       async def main(): 
           try: 
@@ -480,10 +479,9 @@ In this task, you will configure the application to connect with the Azure OpenA
               azure_oai_deployment = os.getenv("AZURE_OAI_DEPLOYMENT")
               
               # Configure the Azure OpenAI client
-              client = AsyncAzureOpenAI(
-                  azure_endpoint=azure_oai_endpoint, 
-                  api_key=azure_oai_key,  
-                  api_version="2024-02-15-preview"
+              client = AsyncOpenAI(
+                  base_url=azure_oai_endpoint.rstrip("/") + "/openai/v1/",
+                  api_key=azure_oai_key
               )
       
               while True:

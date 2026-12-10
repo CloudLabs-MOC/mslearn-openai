@@ -294,11 +294,11 @@ In this task, you will complete key parts of the application to enable it to use
 
 1. Navigate to the folder for your preferred language and install the necessary packages.
 
-   For **C#**, add version 2.1.0 of the `Azure.AI.OpenAI` package to the project:
+   For **C#**, add version 2.14.0 of the `OpenAI` package to the project. It connects to Azure OpenAI through the v1 API:
 
     ```bash
     cd CSharp
-    dotnet add package Azure.AI.OpenAI --version 2.1.0
+    dotnet add package OpenAI --version 2.14.0
     ```
 
     For **Python**, install the OpenAI and python-dotenv packages:
@@ -317,7 +317,7 @@ In this task, you will complete key parts of the application to enable it to use
       using System.ClientModel;
       using System.Text.Json;
       using Microsoft.Extensions.Configuration;
-      using Azure.AI.OpenAI;
+      using OpenAI;
       using OpenAI.Chat;
 
       // Build a config object and retrieve user settings.
@@ -380,9 +380,11 @@ In this task, you will complete key parts of the application to enable it to use
               return;
           }
 
-          // Initialize the Azure OpenAI client
-          AzureOpenAIClient azureClient = new(new Uri(oaiEndpoint), new ApiKeyCredential(oaiKey));
-          ChatClient chatClient = azureClient.GetChatClient(oaiModelName);
+          // Initialize the OpenAI client for the Azure OpenAI v1 endpoint
+          ChatClient chatClient = new(
+              model: oaiModelName,
+              credential: new ApiKeyCredential(oaiKey),
+              options: new OpenAIClientOptions { Endpoint = new Uri(oaiEndpoint.TrimEnd('/') + "/openai/v1/") });
 
           string systemPrompt = "You are a helpful AI assistant that helps programmers write code.";
           string userPrompt = prompt;
@@ -421,7 +423,7 @@ In this task, you will complete key parts of the application to enable it to use
       from dotenv import load_dotenv
 
       # Add OpenAI import
-      from openai import AzureOpenAI
+      from openai import OpenAI
 
       # Set to True to print the full response from OpenAI for each call
       printFullResponse = False
@@ -441,10 +443,9 @@ In this task, you will complete key parts of the application to enable it to use
 
             # Set OpenAI configuration settings
             global client
-            client = AzureOpenAI(
-                  api_key=azure_oai_key,
-                  azure_endpoint=azure_oai_endpoint,
-                  api_version="2025-04-01-preview"  # Reasoning models (gpt-5, o-series) need 2024-12-01-preview or later
+            client = OpenAI(
+                base_url=azure_oai_endpoint.rstrip("/") + "/openai/v1/",
+                api_key=azure_oai_key
             )
 
             # Ensure 'result' folder exists
