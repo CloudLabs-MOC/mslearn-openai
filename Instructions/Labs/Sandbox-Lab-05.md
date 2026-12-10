@@ -231,7 +231,6 @@ In this task, you will use a configuration file in the application to store the 
     </PropertyGroup>
 
      <ItemGroup>
-     <PackageReference Include="Azure.AI.OpenAI" Version="1.0.0-beta.14" />
      <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
      <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
      </ItemGroup>
@@ -282,12 +281,6 @@ In this task, you will use a configuration file in the application to store the 
 
      >**Note:** Restores any required workloads for your project, such as additional tools or libraries that are part of the .NET SDK.
     
-1. Enter the following command to add the `Azure.AI.OpenAI` NuGet package to your project, which is necessary for integrating with Azure OpenAI services.
-
-    ```
-    dotnet add package Azure.AI.OpenAI --version 1.0.0-beta.14
-    ```
-
 1. For Python, run the following command to install the dependencies
 
     **Python**
